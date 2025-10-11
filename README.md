@@ -25,7 +25,7 @@ After verifying the RTL-level functionality and completing synthesis, we ensure 
 ---
 
 
-<summary>⚙️ <b>Synthesis (Yosys)</b></summary>
+### 🧪 Synthesis
 
 ### 📌 Objective
 
@@ -50,7 +50,7 @@ yosys> write_verilog vsdbabysoc_synth.v
 ![Synthesizing](Screenshots/synth.png)
 
 
-<summary>🧪 <b>Post-Synthesis Simulation (GLS)</b></summary>
+### 🧪 Post-Synthesis Simulation (GLS)
 
 ### 📌 Objective
 - Verify the **functional equivalence** between the RTL and synthesized netlist.  
@@ -71,6 +71,8 @@ gtkwave post_synth_sim.vcd
 ```
 
 ![Post_synth_sim](Screenshots/post_synth_wf.png)
+
+### 🧪 Static Timing Analysis(STA)
 
 ### 📌 Objective
 
