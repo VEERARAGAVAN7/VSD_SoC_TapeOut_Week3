@@ -46,9 +46,6 @@ It includes delays from:
 - Propagation delay through launch flop
 - Delay through combinational logic and interconnect
 
-\[
-\text{Arrival Time} = \text{Clock Edge Time} + \text{Clock-to-Q Delay} + \text{Combinational Delay}
-\]
 
 ### 🟨 **Required Time (RT):**
 The **latest time** by which the signal must arrive to meet setup or hold constraints.  
@@ -57,13 +54,6 @@ It depends on:
 - Setup or hold time of the capturing flip-flop
 - Clock skew and jitter
 
-\[
-\text{Required Time (Setup)} = \text{Clock Period} - \text{Setup Time}
-\]
-
-\[
-\text{Required Time (Hold)} = \text{Hold Time}
-\]
 
 ---
 
@@ -74,9 +64,6 @@ Timing analysis focuses on ensuring that **setup and hold constraints** are sati
 ### 🧩 **Setup Analysis:**
 Setup analysis ensures that data **arrives before the active clock edge** at the capturing flip-flop.
 
-\[
-\text{Setup Slack} = \text{Required Time} - \text{Arrival Time}
-\]
 
 - If **Slack ≥ 0** → Setup check passes ✅  
 - If **Slack < 0** → Setup violation ❌ (data arrives late)
