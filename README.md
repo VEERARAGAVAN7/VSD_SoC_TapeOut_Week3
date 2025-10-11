@@ -16,7 +16,7 @@
 
 ---
 
-## 📅 Week 3 — Post-Synthesis Simulation & STA
+## 📅 Week 3 — Post-Synthesis Simulation GLS & STA
 
 This week’s focus was on **Post-Synthesis Gate-Level Simulation (GLS)** and understanding the **Static Timing Analysis (STA) fundamentals** for the VSDBabySoC.
 
