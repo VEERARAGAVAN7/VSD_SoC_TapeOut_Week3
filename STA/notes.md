@@ -1,12 +1,4 @@
-# ⏱️ Week 3 — Static Timing Analysis (STA)
-
-<div align="center">
-
-![RISC-V](https://img.shields.io/badge/RISC--V-SoC%20Tapeout-blue?style=for-the-badge&logo=riscv)
-![VSD](https://img.shields.io/badge/VSD-Program-orange?style=for-the-badge)
-![India](https://img.shields.io/badge/Made%20in-India-saffron?style=for-the-badge)
-
-</div>
+# ⏱️ Static Timing Analysis (STA)
 
 ---
 
@@ -190,7 +182,7 @@ The image shows a Static Timing Analysis (STA) session performed using OpenSTA, 
 - The typical command sequence for OpenSTA timing analysis.
 - A successful timing path with positive slack (MET), verifying design stability.
 
-### Synthesizing the design
+## Synthesizing the design
 
 Verilog Netlist: example1.v
 
@@ -208,8 +200,6 @@ module top (in1, in2, clk1, clk2, clk3, out);
   AND2_X1 u2 (.A1(r1q), .A2(u1z), .ZN(u2z));
   DFF_X1 r3 (.D(u2z), .CK(clk3), .Q(out));
 endmodule 
-
-
 ```
 
 Here are the commands for Yosys synthesis for example1.v:
@@ -224,8 +214,6 @@ read_liberty -lib nangate45_slow.lib
 read_verilog example1.v
 synth -top top
 show
-
-
 4. Printing statistics.
 
 === top ===
@@ -245,8 +233,6 @@ show
 
 
 yosys> show
-
-
 ```
 Below is the netlist diagram generated using Yosys.
 
