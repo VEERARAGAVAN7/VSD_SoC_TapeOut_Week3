@@ -79,6 +79,7 @@ gtkwave post_synth_sim.vcd
 To ensure that the design meets timing requirements — i.e., all signals propagate within defined setup and hold constraints across all timing paths.
 
 
+
 ### ⚡ What is STA?
 
 Static Timing Analysis (STA) is a method of verifying the timing performance of a circuit without applying input vectors.
@@ -87,6 +88,9 @@ It analyzes all possible paths for timing violations based on clock, setup, and 
 STA ensures:
 - No Setup Violation (data arrives too late before the clock edge)
 - No Hold Violation (data changes too soon after the clock edge)
+
+![STA](Screenshots/sta_bsyn.png)
+
 
 ## 🌟 Key Learnings from Week 3
 - Gained hands-on with Yosys synthesis flow using multiple .lib files.
