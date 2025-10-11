@@ -89,7 +89,7 @@ STA ensures:
 - No Setup Violation (data arrives too late before the clock edge)
 - No Hold Violation (data changes too soon after the clock edge)
 
-![STA](Screenshots/sta_bsyn.png)
+![STA](Screenshots/spef_sta.png)
 
 
 ## 🌟 Key Learnings from Week 3
