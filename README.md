@@ -24,7 +24,7 @@ After verifying the RTL-level functionality and completing synthesis, we ensure 
 
 ---
 
-<details>
+
 <summary>⚙️ <b>Synthesis (Yosys)</b></summary>
 
 ### 📌 Objective
@@ -49,7 +49,7 @@ yosys> write_verilog vsdbabysoc_synth.v
 ```
 ![Synthesizing](Screenshots/synth.png)
 
-<details>
+
 <summary>🧪 <b>Post-Synthesis Simulation (GLS)</b></summary>
 
 ### 📌 Objective
