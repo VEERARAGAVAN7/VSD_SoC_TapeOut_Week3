@@ -17,6 +17,9 @@ It verifies that the **design meets timing constraints** without running functio
 
 STA ensures that signals travel through the circuit within the required time limits to guarantee **reliable operation at the target clock frequency**.
 
+#### STA can be done in various stages of RTL to GDS flow
+
+![STA_FLOW](Screenshots/flow.png)
 ---
 
 ## ⚙️ **Understanding Timing Paths**
@@ -32,6 +35,8 @@ Clock Source → Clock Network → Launch Flip-Flop → Combinational Logic → 
 2. **Register to Register Path** – between two flip-flops (most common).  
 3. **Register to Output Path** – from a flip-flop to an output port.  
 4. **Input to Output Path** – purely combinational paths.  
+
+![Timing paths](Screenshots/tp.png)
 
 Each of these paths has **delay** that must satisfy timing constraints.
 
