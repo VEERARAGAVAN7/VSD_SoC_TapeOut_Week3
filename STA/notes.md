@@ -170,12 +170,12 @@ The image shows a Static Timing Analysis (STA) session performed using OpenSTA, 
 - Path Type: max → Indicates a setup analysis (checking data arrives before the next clock edge).
 
 ### 📊 Key Parameters
-#### Term                   	Meaning
-- Data Arrival Time	Total time for data to propagate from the startpoint to endpoint.
-- Data Required Time	The latest permissible time data can arrive to meet setup requirements.
-- Library Setup Time	Time margin required by the capturing flip-flop before the clock edge.
+#### Term               ---    	Meaning
+- Data Arrival Time	- Total time for data to propagate from the startpoint to endpoint.
+- Data Required Time	- The latest permissible time data can arrive to meet setup requirements.
+- Library Setup Time	- Time margin required by the capturing flip-flop before the clock edge.
 - Slack	The difference between required and arrival times.
-🟢 Slack (MET) = Timing is satisfied.
+- 🟢 Slack (MET) = Timing is satisfied.
 
 ### ✅ Observation
 
@@ -189,3 +189,85 @@ The image shows a Static Timing Analysis (STA) session performed using OpenSTA, 
 - How STA validates timing correctness post-synthesis.
 - The typical command sequence for OpenSTA timing analysis.
 - A successful timing path with positive slack (MET), verifying design stability.
+
+### Synthesizing the design
+
+Verilog Netlist: example1.v
+
+```
+code
+
+module top (in1, in2, clk1, clk2, clk3, out);
+  input in1, in2, clk1, clk2, clk3;
+  output out;
+  wire r1q, r2q, u1z, u2z;
+
+  DFF_X1 r1 (.D(in1), .CK(clk1), .Q(r1q));
+  DFF_X1 r2 (.D(in2), .CK(clk2), .Q(r2q));
+  BUF_X1 u1 (.A(r2q), .Z(u1z));
+  AND2_X1 u2 (.A1(r1q), .A2(u1z), .ZN(u2z));
+  DFF_X1 r3 (.D(u2z), .CK(clk3), .Q(out));
+endmodule 
+
+
+```
+
+Here are the commands for Yosys synthesis for example1.v:
+
+
+```
+bash
+
+cd ~/VLSI/VSDBabySoC/OpenSTA/examples/
+yosys
+read_liberty -lib nangate45_slow.lib
+read_verilog example1.v
+synth -top top
+show
+
+
+4. Printing statistics.
+
+=== top ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       10 wires
+       10 wire bits
+       10 public wires
+       10 public wire bits
+        6 ports
+        6 port bits
+        5 cells
+        1   AND2_X1
+        1   BUF_X1
+        3   DFF_X1
+
+
+yosys> show
+
+
+```
+Below is the netlist diagram generated using Yosys.
+
+![Net](Screenshots/net_pic.png)
+
+#### SPEF-Based Timing Analysis
+
+Here’s the same OpenSTA timing analysis flow with added SPEF-based parasitic modeling:
+
+This enables more realistic delay and slack computation by including post-layout RC data, improving timing signoff precision.
+
+```
+sta
+```
+```
+read_liberty /home/veeraragavan/VSD_Soc_TapeOut_Program/week3/VSDBabySoC/OpenSTA/examples/nangate45_slow.lib.gz
+read_verilog /home/veeraragavan/VSD_Soc_TapeOut_Program/week3/VSDBabySoC/OpenSTA/examples/example1.v
+link_design top
+read_spef /home/veeraragavan/VSD_Soc_TapeOut_Program/week3/VSDBabySoC/OpenSTA/examples/example1.dspef
+create_clock -name clk -period 10 {clk1 clk2 clk3}
+set_input_delay -clock clk 0 {in1 in2}
+report_checks
+```
+![SPEF_Timing_Analysis](Screenshots/spef_sta.png)
